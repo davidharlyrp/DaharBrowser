@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome to DaharBrowser</title>
+    <style>
+        :root {
+            --bg: #0a0a0a;
+            --surface: #1a1a1a;
+            --border: #2a2a2a;
+            --accent: #8e9a5d;
+            /* Army Green */
+            --text: #e5e5e5;
+            --text-muted: #a0a0a0;
+            --font: 'Inter', system-ui, -apple-system, sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            font-family: var(--font);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            min-height: 100vh;
+            overflow-x: hidden;
+            padding: 40px 20px;
+        }
+
+        .background-pattern {
+            position: fixed;
+            inset: 0;
+            opacity: 0.05;
+            background-image: radial-gradient(circle at 2px 2px, var(--accent) 1px, transparent 0);
+            background-size: 32px 32px;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .logo-container {
+            width: 80px;
+            height: 80px;
+            background: rgba(142, 154, 93, 0.1);
+            border: 1px solid rgba(142, 154, 93, 0.3);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 24px;
+        }
+
+        .logo-container img {
+            width: 64px;
+            height: 64px;
+            object-fit: contain;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+            text-align: center;
+        }
+
+        .text-gradient {
+            background: linear-gradient(to right, var(--accent), #d3d8bc);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            -webkit-text-fill-color: transparent;
+            display: inline-block;
+        }
+
+        .subtitle {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+            max-width: 600px;
+            text-align: center;
+            margin-bottom: 40px;
+            line-height: 1.6;
+        }
+
+        /* Search Bar Simulation */
+        .search-container {
+            width: 100%;
+            max-width: 500px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 12px 16px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            cursor: text;
+            margin-bottom: 60px;
+            transition: border-color 0.2s;
+        }
+
+        .search-container:hover {
+            border-color: var(--accent);
+        }
+
+        .search-icon {
+            width: 20px;
+            height: 20px;
+            color: var(--text-muted);
+        }
+
+        /* Quick Links */
+        .grid-container {
+            width: 100%;
+            max-width: 900px;
+        }
+
+        .section-title {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--text-muted);
+            margin-bottom: 16px;
+        }
+
+        .links-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 16px;
+            margin-bottom: 40px;
+        }
+
+        .card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 20px;
+            text-decoration: none;
+            color: inherit;
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+        }
+
+        .card:hover {
+            border-color: rgba(142, 154, 93, 0.5);
+            background: #252525;
+            transform: translateY(-2px);
+        }
+
+        .card-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--bg);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 12px;
+            font-size: 20px;
+        }
+
+        .card h3 {
+            font-size: 1rem;
+            margin-bottom: 4px;
+        }
+
+        .card p {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+        }
+
+        /* Recent Sites */
+        .sites-flex {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .site-pill {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 8px 12px;
+            font-size: 0.875rem;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .site-pill:hover {
+            background: #252525;
+            border-color: #444;
+        }
+
+        .site-pill img {
+            width: 16px;
+            height: 16px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="background-pattern"></div>
+
+    <div class="logo-container">
+        <!-- We'll try to load the logo from the local filesystem or standard path -->
+        <img src="logo.png" alt="Logo" onerror="this.src='https://daharengineer.com/logo.png'">
+    </div>
+
+    <h1>Welcome to <span class="text-gradient">DaharBrowser</span></h1>
+    <p class="subtitle">A specialized browser shell designed for Civil Engineering Software Development</p>
+
+    <div class="search-container" onclick="focusSearch()">
+        <svg class="search-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+        </svg>
+        <span style="color: var(--text-muted)">Search or enter URL...</span>
+    </div>
+
+    <div class="grid-container">
+        <h2 class="section-title">Quick Access</h2>
+        <div class="links-grid">
+            <div class="card" onclick="navigate('dahar://terrasim')">
+                <div class="card-icon" style="color: #60a5fa;">📊</div>
+                <h3>TerraSim</h3>
+                <p>Geotechnical simulation software</p>
+            </div>
+            <div class="card" onclick="navigate('dahar://terrapile')">
+                <div class="card-icon" style="color: var(--accent);">🏗️</div>
+                <h3>TerraPile</h3>
+                <p>Pile foundation analysis</p>
+            </div>
+            <div class="card" onclick="navigate('dahar://fastapi')">
+                <div class="card-icon" style="color: #2dd4bf;">⚙️</div>
+                <h3>FastAPI</h3>
+                <p>Backend API dashboard</p>
+            </div>
+            <div class="card" onclick="navigate('dahar://projects')">
+                <div class="card-icon" style="color: #fbbf24;">📂</div>
+                <h3>Projects</h3>
+                <p>Manage project files</p>
+            </div>
+        </div>
+
+        <h2 class="section-title">Popular Sites</h2>
+        <div class="sites-flex">
+            <div class="site-pill" onclick="navigate('https://google.com')">
+                <img src="https://www.google.com/favicon.ico"> Google
+            </div>
+            <div class="site-pill" onclick="navigate('https://github.com')">
+                <img src="https://github.com/favicon.ico"> GitHub
+            </div>
+            <div class="site-pill" onclick="navigate('https://daharengineer.com')">
+                <img src="https://daharengineer.com/logo.png" onerror="this.style.display='none'"> Dahar Engineer
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const daharEmit = (event, payload) => {
+            const data = JSON.stringify({ event, payload });
+            // Security Fallback: Use title change as a bridge
+            const oldTitle = document.title;
+            document.title = "__DAHAR_BRIDGE__:" + data;
+            // Reset title quickly
+            setTimeout(() => { if (document.title === "__DAHAR_BRIDGE__:" + data) document.title = oldTitle; }, 10);
+
+            // Also try the standard way if available
+            if (window.__TAURI__) {
+                window.__TAURI__.event.emit(event, payload);
+            }
+        };
+
+        function navigate(url) {
+            daharEmit('new-tab-request', { url: url });
+        }
+
+        function focusSearch() {
+            daharEmit('focus-address-bar', {});
+        }
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,359 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================
+   DaharBrowser - Global Styles
+   Engineering-focused Browser Shell
+   ============================================ */
+
+:root {
+  /* Core Colors */
+  --dahar-bg: #0a0a0a;
+  --dahar-surface: #141414;
+  --dahar-surface-hover: #1a1a1a;
+  --dahar-surface-active: #1f1f1f;
+  --dahar-border: #262626;
+  --dahar-border-hover: #404040;
+
+  /* Text Colors */
+  --dahar-text: #e5e5e5;
+  --dahar-text-secondary: #a3a3a3;
+  --dahar-text-muted: #737373;
+
+  /* Accent Colors */
+  --dahar-accent: #8e9a5d;
+  --dahar-accent-hover: #b3bc8d;
+  --dahar-accent-muted: #313621;
+  --dahar-accent-glow: rgba(142, 154, 93, 0.3);
+
+  /* Status Colors */
+  --dahar-danger: #ef4444;
+  --dahar-warning: #f59e0b;
+  --dahar-info: #3b82f6;
+
+  /* Dimensions */
+  --titlebar-height: 40px;
+  --addressbar-height: 44px;
+  --tabbar-height: 36px;
+  --sidebar-width: 280px;
+  --sidebar-collapsed: 48px;
+
+  /* Transitions */
+  --transition-fast: 150ms ease;
+  --transition-normal: 250ms ease;
+  --transition-slow: 350ms ease;
+}
+
+/* ============================================
+   Base Styles
+   ============================================ */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  background-color: var(--dahar-bg);
+  color: var(--dahar-text);
+  overflow: hidden;
+  user-select: none;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--dahar-surface);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--dahar-border);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--dahar-border-hover);
+}
+
+/* Selection */
+::selection {
+  background: var(--dahar-accent-muted);
+  color: var(--dahar-text);
+}
+
+/* ============================================
+   Utility Classes
+   ============================================ */
+
+@layer utilities {
+  .text-gradient {
+    background: linear-gradient(135deg, var(--dahar-accent) 0%, #d3d8bc 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .border-glow {
+    box-shadow: 0 0 0 1px var(--dahar-border),
+      0 0 20px var(--dahar-accent-glow);
+  }
+
+  .glass-effect {
+    background: rgba(20, 20, 20, 0.8);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+
+  .mono-font {
+    font-family: 'JetBrains Mono', 'Fira Code', monospace;
+  }
+
+  .truncate-ellipsis {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .animate-pulse-slow {
+    animation: pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+
+  .animate-slide-in {
+    animation: slideIn 0.2s ease-out;
+  }
+
+  .animate-fade-in {
+    animation: fadeIn 0.15s ease-out;
+  }
+}
+
+@keyframes slideIn {
+  from {
+    transform: translateX(-10px);
+    opacity: 0;
+  }
+
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes pulse-glow {
+
+  0%,
+  100% {
+    box-shadow: 0 0 5px var(--dahar-accent-glow);
+  }
+
+  50% {
+    box-shadow: 0 0 20px var(--dahar-accent-glow),
+      0 0 40px var(--dahar-accent-glow);
+  }
+}
+
+/* ============================================
+   Component Styles
+   ============================================ */
+
+/* Button Base */
+.btn {
+  @apply inline-flex items-center justify-center gap-2 px-3 py-1.5 rounded text-sm font-medium transition-all duration-150;
+}
+
+.btn-primary {
+  @apply bg-dahar-accent text-black;
+}
+
+.btn-primary:hover {
+  @apply bg-dahar-accentHover;
+}
+
+.btn-secondary {
+  @apply bg-dahar-surface text-dahar-text border border-dahar-border;
+}
+
+.btn-secondary:hover {
+  @layer bg-dahar-surfaceHover;
+}
+
+.btn-secondary:hover {
+  @layer border-dahar-borderHover;
+}
+
+.btn-ghost {
+  @apply text-dahar-textMuted;
+}
+
+.btn-ghost:hover {
+  @apply bg-dahar-surfaceHover text-dahar-text;
+}
+
+.btn-icon {
+  @apply p-1.5 rounded hover:bg-dahar-surface text-dahar-textMuted hover:text-dahar-text transition-colors;
+}
+
+/* Input Base */
+.input {
+  @apply w-full px-3 py-2 bg-dahar-surface border border-dahar-border rounded text-dahar-text placeholder-dahar-textMuted focus:outline-none focus:border-dahar-accent focus:ring-1 focus:ring-dahar-accent transition-all;
+}
+
+/* Card */
+.card {
+  @apply bg-dahar-surface border border-dahar-border rounded p-4;
+}
+
+/* Badge */
+.badge {
+  @apply inline-flex items-center px-2 py-0.5 text-xs font-medium rounded;
+}
+
+.badge-accent {
+  @apply bg-dahar-accentMuted text-dahar-accent;
+}
+
+.badge-muted {
+  @apply bg-dahar-surface text-dahar-textMuted border border-dahar-border;
+}
+
+/* Tab Styles */
+.tab {
+  @apply flex items-center gap-2 px-3 py-2 text-sm text-dahar-textMuted hover:text-dahar-text hover:bg-dahar-surface transition-all cursor-pointer border-r border-dahar-border;
+}
+
+.tab-active {
+  @apply text-dahar-text bg-dahar-surface border-b-2 border-b-dahar-accent;
+}
+
+/* Webview Container */
+.webview-container {
+  @apply w-full h-full bg-white;
+}
+
+.webview-container iframe {
+  @apply w-full h-full border-0;
+}
+
+/* Sidebar Section */
+.sidebar-section {
+  @apply border-b border-dahar-border last:border-b-0;
+}
+
+.sidebar-section-header {
+  @apply flex items-center justify-between px-3 py-2 text-xs font-medium text-dahar-textMuted uppercase tracking-wider cursor-pointer hover:text-dahar-text hover:bg-dahar-surfaceHover transition-colors;
+}
+
+/* Tool Panel */
+.tool-panel {
+  @apply p-3 space-y-3;
+}
+
+.tool-label {
+  @apply text-xs text-dahar-textMuted mb-1 block;
+}
+
+/* Protocol Badge */
+.protocol-badge {
+  @apply inline-flex items-center px-1.5 py-0.5 text-xs font-mono rounded;
+}
+
+.protocol-https {
+  @apply bg-army-900/30 text-army-400;
+}
+
+.protocol-http {
+  @apply bg-yellow-900/30 text-yellow-400;
+}
+
+.protocol-dahar {
+  @apply bg-dahar-accentMuted text-dahar-accent;
+}
+
+.protocol-file {
+  @apply bg-blue-900/30 text-blue-400;
+}
+
+/* Status Indicator */
+.status-dot {
+  @apply w-2 h-2 rounded-full;
+}
+
+.status-online {
+  @apply bg-dahar-accent animate-pulse;
+}
+
+.status-offline {
+  @apply bg-dahar-danger;
+}
+
+.status-loading {
+  @apply bg-dahar-warning animate-pulse;
+}
+
+/* Divider */
+.divider {
+  @apply h-px bg-dahar-border my-2;
+}
+
+/* Tooltip */
+.tooltip {
+  @apply relative;
+}
+
+.tooltip::after {
+  content: attr(data-tooltip);
+  @apply absolute left-full ml-2 px-2 py-1 bg-dahar-surface text-dahar-text text-xs rounded whitespace-nowrap opacity-0 pointer-events-none transition-opacity z-50;
+}
+
+.tooltip:hover::after {
+  @apply opacity-100;
+}
+
+/* Focus Ring */
+.focus-ring {
+  @apply focus:outline-none focus:ring-2 focus:ring-dahar-accent focus:ring-offset-2 focus:ring-offset-dahar-bg;
+}
+
+/* Drag Region for Tauri */
+.drag-region {
+  app-region: drag;
+  -webkit-app-region: drag;
+}
+
+.no-drag {
+  app-region: no-drag;
+  -webkit-app-region: no-drag;
+}
